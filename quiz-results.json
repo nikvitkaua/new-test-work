@@ -1,0 +1,64 @@
+[
+  {
+    "userId": "909fa7c0-9e23-4a4d-b773-23f2748243cd",
+    "answers": {
+      "1": "50+",
+      "2": "Prefer not to say",
+      "3": "249",
+      "4": "76",
+      "5": "Sedentary",
+      "6": "Lose weight"
+    },
+    "timeSpentSeconds": 2,
+    "createdQuizAt": "2026-03-12 23:05:20"
+  },
+  {
+    "userId": "18b46545-7ee2-42c1-88ac-5bdd83733914",
+    "answers": {
+      "1": "25-30",
+      "2": "Male",
+      "3": "32",
+      "4": "31",
+      "5": "Very active",
+      "6": "Lose weight"
+    },
+    "timeSpentSeconds": 67,
+    "createdQuizAt": "2026-03-12 23:05:50",
+    "updatedQuizAt": "2026-03-12 23:11:04"
+  },
+  {
+    "userId": "61731f10-9add-49dd-bf33-f293c7ec4937",
+    "answers": {},
+    "timeSpentSeconds": 1,
+    "createdQuizAt": "2026-03-12 23:11:04",
+    "updatedQuizAt": "2026-03-12 23:11:49"
+  },
+  {
+    "userId": "2858a880-7974-4e25-9b30-5c0fc07c4387",
+    "answers": {},
+    "timeSpentSeconds": 75,
+    "createdQuizAt": "2026-03-12 23:13:03",
+    "updatedQuizAt": "2026-03-12 23:14:18"
+  },
+  {
+    "userId": "f2686a21-0b0c-496c-a5eb-a8c0222185ab",
+    "answers": {},
+    "timeSpentSeconds": 120,
+    "createdQuizAt": "2026-03-12 23:14:33",
+    "updatedQuizAt": "2026-03-12 23:17:11"
+  },
+  {
+    "userId": "ac1332f7-c69d-4b07-9452-6521f1e81c5c",
+    "answers": {
+      "1": "25-30",
+      "2": "Male",
+      "3": "67",
+      "4": "52",
+      "5": "Lightly active",
+      "6": "Better sleep"
+    },
+    "timeSpentSeconds": 90,
+    "createdQuizAt": "2026-03-12 23:17:13",
+    "updatedQuizAt": "2026-03-12 23:18:43"
+  }
+]

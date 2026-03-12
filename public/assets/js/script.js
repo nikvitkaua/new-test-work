@@ -7,20 +7,24 @@ document.addEventListener("DOMContentLoaded", () => {
         answers: {},
         completed: false,
         userId: null,
+        lastSentTimeSeconds: 0,
+        timeStartMs: null,
     };
 
     init();
 
     function init() {
         state.userId = getUserId();
+        state.timeStartMs = Date.now();
+        state.lastSentTimeSeconds = 0;
 
         loadProgress();
         loadQuestions();
+        sendInitialUserRecord();
+        startTimeTracking();
 
         window.addEventListener("beforeunload", () => {
-            if (state.completed) {
-                sendBeaconResults();
-            }
+            sendBeaconResults();
         });
     }
 
@@ -259,27 +263,11 @@ document.addEventListener("DOMContentLoaded", () => {
         state.completed = data.completed || false;
     }
 
-    function getResults() {
-        let timeSpentSeconds = null;
-
-        if (
-            typeof TimeMe !== "undefined" &&
-            TimeMe.getTimeOnCurrentPageInSeconds
-        ) {
-            timeSpentSeconds = Math.round(
-                TimeMe.getTimeOnCurrentPageInSeconds(),
-            );
-        }
-
-        return {
+    async function sendResults() {
+        const data = {
             userId: state.userId,
             answers: state.answers,
-            timeSpentSeconds,
         };
-    }
-
-    async function sendResults() {
-        const data = getResults();
 
         await fetch("/api/save-quiz", {
             method: "POST",
@@ -289,8 +277,77 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function sendBeaconResults() {
-        const data = JSON.stringify(getResults());
+        const timePayload = getTimeDeltaPayload();
 
-        navigator.sendBeacon("/api/save-quiz", data);
+        const data = {
+            userId: state.userId,
+            answers: state.answers,
+            timeSpentSeconds: timePayload.timeSpentSeconds,
+        };
+
+        navigator.sendBeacon("/api/save-quiz", JSON.stringify(data));
+    }
+
+    function startTimeTracking() {
+        setInterval(() => {
+            const data = getTimeDeltaPayload();
+
+            if (
+                typeof data.timeSpentSeconds !== "number" ||
+                data.timeSpentSeconds <= 0
+            ) {
+                return;
+            }
+
+            const payload = JSON.stringify(data);
+
+            if (navigator.sendBeacon) {
+                navigator.sendBeacon("/api/save-quiz", payload);
+            } else {
+                fetch("/api/save-quiz", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: payload,
+                });
+            }
+        }, 15000);
+    }
+
+    function getTimeDeltaPayload() {
+        let timeSpentSeconds = null;
+
+        if (typeof state.timeStartMs === "number") {
+            const totalSeconds = Math.floor(
+                (Date.now() - state.timeStartMs) / 1000,
+            );
+
+            const prev = state.lastSentTimeSeconds || 0;
+            const delta = totalSeconds - prev;
+
+            if (delta > 0) {
+                timeSpentSeconds = delta;
+                state.lastSentTimeSeconds = totalSeconds;
+            }
+        }
+
+        return {
+            userId: state.userId,
+            timeSpentSeconds,
+        };
+    }
+
+    function sendInitialUserRecord() {
+        const payload = {
+            userId: state.userId,
+            timeSpentSeconds: 0,
+        };
+
+        fetch("/api/save-quiz", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+        }).catch(() => {
+            // ignore startup errors
+        });
     }
 });

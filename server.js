@@ -58,7 +58,7 @@ app.post("/api/save-quiz", (req, res) => {
 
     const incoming = {
         userId: body.userId,
-        answers: body.answers || {},
+        answers: body.answers,
         timeSpentSeconds:
             typeof body.timeSpentSeconds === "number"
                 ? body.timeSpentSeconds
@@ -81,9 +81,15 @@ app.post("/api/save-quiz", (req, res) => {
                 ? incoming.timeSpentSeconds
                 : 0;
 
+        const mergedAnswers = {
+            ...(prev.answers || {}),
+            ...(incoming.answers || {}),
+        };
+
         results[existingIndex] = {
             ...prev,
-            ...incoming,
+            userId: incoming.userId,
+            answers: mergedAnswers,
             timeSpentSeconds: prevTime + newTime,
             updatedQuizAt: nowFormatted,
         };
@@ -94,7 +100,8 @@ app.post("/api/save-quiz", (req, res) => {
                 : 0;
 
         results.push({
-            ...incoming,
+            userId: incoming.userId,
+            answers: incoming.answers || {},
             timeSpentSeconds: initialTime,
             createdQuizAt: nowFormatted,
         });
