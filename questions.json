@@ -1,0 +1,52 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "question": "How old are you?",
+      "type": "single",
+      "options": ["Under 25", "25-30", "30-40", "40-50", "50+"]
+    },
+    {
+      "id": 2,
+      "question": "What is your gender?",
+      "type": "single",
+      "options": ["Male", "Female", "Prefer not to say"]
+    },
+    {
+      "id": 3,
+      "question": "Current weight (kg)",
+      "type": "input",
+      "placeholder": "Enter your weight",
+      "validation": {
+        "min": 30,
+        "max": 250,
+        "errorMessage": "Please enter a valid weight between 30kg and 250kg"
+      }
+    },
+    {
+      "id": 4,
+      "question": "Target weight (kg)",
+      "type": "input",
+      "placeholder": "Enter your target weight",
+      "validation": {
+        "min": 30,
+        "max": 250,
+        "compareWith": 3,
+        "compareRule": "less",
+        "errorMessage": "Target weight must be less than current weight"
+      }
+    },
+    {
+      "id": 5,
+      "question": "Activity level?",
+      "type": "single",
+      "options": ["Sedentary", "Lightly active", "Moderately active", "Very active", "Extremely active"]
+    },
+    {
+      "id": 6,
+      "question": "Main goal?",
+      "type": "single",
+      "options": ["Lose weight", "Build muscle", "Improve health", "More energy", "Better sleep"]
+    }
+  ]
+}
